@@ -1,0 +1,10 @@
+{
+  "name": "Victor AI Money Bot",
+  "short_name": "Victor AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101c35",
+  "description": "Manage graphics sales, affiliate links, digital jobs and business income.",
+  "icons": []
+}

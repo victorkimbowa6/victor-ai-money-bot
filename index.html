@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c35">
+  <meta name="description" content="Victor AI - manage graphics sales, affiliate links, digital jobs and business income.">
+  <title>Victor AI Money Bot</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">V</div><div><strong>VICTOR AI</strong><small>YOUR ONLINE BUSINESS ASSISTANT</small></div></div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-page="graphics">✦ <span>Graphics sales</span></button>
+    <button class="nav" data-page="affiliate">↗ <span>Affiliate marketing</span></button>
+    <button class="nav" data-page="jobs">▣ <span>Digital jobs</span></button>
+    <button class="nav" data-page="assistant">✧ <span>AI assistant</span></button>
+    <button class="nav" data-page="finance">◫ <span>Income tracker</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+    <div class="sidebar-note"><b>Start small. Grow steadily.</b><p>Record real sales and commissions. Never count a promised payment as income.</p></div>
+  </aside>
+
+  <main class="main">
+    <section class="page active" id="page-dashboard">
+      <div class="welcome">
+        <div><p class="eyebrow">YOUR BUSINESS COMMAND CENTRE</p><h1>Make your next move count.</h1><p class="muted">Manage your services, referrals and freelance opportunities in one place.</p></div>
+        <div class="date-chip" id="today"></div>
+      </div>
+      <div class="stats">
+        <article class="stat"><span>Total recorded income</span><strong id="dashIncome">UGX 0</strong><small>Confirmed payments only</small></article>
+        <article class="stat"><span>Recorded expenses</span><strong id="dashExpenses">UGX 0</strong><small>Business costs</small></article>
+        <article class="stat"><span>Net recorded amount</span><strong id="dashNet">UGX 0</strong><small>Income minus expenses</small></article>
+        <article class="stat"><span>Open leads / tasks</span><strong id="dashLeads">0</strong><small>Items you're following up</small></article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Choose an income stream</h2></div></div>
+      <div class="cards three">
+        <article class="feature-card"><div class="feature-icon purple">✦</div><h3>Sell graphic designs</h3><p>Show your services, collect customer requests and follow up on orders.</p><button class="primary" data-go="graphics">Open graphics</button></article>
+        <article class="feature-card"><div class="feature-icon blue">↗</div><h3>Promote affiliate products</h3><p>Add genuine referral links and record commissions after they are paid.</p><button class="primary" data-go="affiliate">Manage links</button></article>
+        <article class="feature-card"><div class="feature-icon orange">▣</div><h3>Find digital jobs</h3><p>Explore freelance marketplaces and prepare applications for real work.</p><button class="primary" data-go="jobs">Explore jobs</button></article>
+      </div>
+      <div class="panel"><div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest records</h2></div><button class="text-btn" data-go="finance">View tracker →</button></div><div id="recentActivity" class="empty">No transactions yet. Add your first confirmed payment or expense in Income tracker.</div></div>
+    </section>
+
+    <section class="page" id="page-graphics">
+      <div class="page-heading"><p class="eyebrow">INCOME STREAM 01</p><h1>Graphics sales</h1><p class="muted">Turn your design and printing skills into customer orders.</p></div>
+      <div class="cards two">
+        <article class="panel"><h2>Your services</h2><div class="service-row"><span>Flyers & posters</span><b>Quote per order</b></div><div class="service-row"><span>Business logos</span><b>Quote per order</b></div><div class="service-row"><span>Birthday & event designs</span><b>Quote per order</b></div><div class="service-row"><span>Printing services</span><b>Quote per order</b></div><p class="hint">Set prices based on your design time, printing cost, delivery and profit.</p><a class="button primary link-button" id="waService" target="_blank" rel="noopener">Chat with customers on WhatsApp</a></article>
+        <article class="panel"><h2>Record a customer lead</h2><form id="leadForm"><label>Customer name<input required id="leadName" placeholder="Customer name"></label><label>What do they need?<select id="leadType"><option>Flyer or poster</option><option>Logo</option><option>Birthday / event design</option><option>Printing</option><option>Other</option></select></label><label>Estimated order value (UGX)<input type="number" min="0" id="leadValue" placeholder="e.g. 30000"></label><label>Phone / WhatsApp (optional)<input id="leadPhone" placeholder="Customer contact"></label><button class="primary" type="submit">Save customer lead</button></form></article>
+      </div>
+      <div class="panel"><h2>Simple customer message</h2><p class="muted">Copy this message and share it with potential customers.</p><div class="copybox" id="promoText">Need a professional flyer, poster, logo or printed design? I can help bring your idea to life. Send your requirements for a quotation. Contact Vicar Graphics on WhatsApp: +256 746 572301.</div><button class="secondary" id="copyPromo">Copy message</button></div>
+    </section>
+
+    <section class="page" id="page-affiliate">
+      <div class="page-heading"><p class="eyebrow">INCOME STREAM 02</p><h1>Affiliate marketing</h1><p class="muted">Share tracked referral links from legitimate affiliate programmes.</p></div>
+      <div class="notice"><b>How commissions work:</b> A visitor must use your approved referral link, complete the programme's qualifying action, and the programme must confirm the commission. A click or signup is not automatically money earned.</div>
+      <div class="panel"><h2>Add an affiliate product</h2><form id="affiliateForm" class="form-grid"><label>Product / service name<input required id="affName" placeholder="Product name"></label><label>Programme / merchant<input id="affMerchant" placeholder="Company or programme"></label><label class="wide">Your approved referral URL<input required type="url" id="affUrl" placeholder="https://..."></label><label>Commission notes<input id="affCommission" placeholder="e.g. 5% per confirmed sale"></label><button class="primary" type="submit">Save affiliate link</button></form></div>
+      <div class="panel"><h2>Your saved links</h2><div id="affiliateList" class="empty">No affiliate links saved yet.</div></div>
+      <p class="hint">Do not advertise products you have not checked. Disclose that you may earn a commission. Never pay an upfront fee just because someone promises guaranteed affiliate income.</p>
+    </section>
+
+    <section class="page" id="page-jobs">
+      <div class="page-heading"><p class="eyebrow">INCOME STREAM 03</p><h1>Digital jobs</h1><p class="muted">Find work, prepare strong applications and track your submissions.</p></div>
+      <div class="notice"><b>Safety first:</b> Real clients pay for completed work under agreed terms. Avoid jobs that demand a registration fee, ask for your password or promise guaranteed daily earnings.</div>
+      <div class="cards three">
+        <a class="job-card" href="https://www.upwork.com/" target="_blank" rel="noopener"><b>Upwork</b><span>Freelance projects and client contracts ↗</span></a>
+        <a class="job-card" href="https://www.fiverr.com/" target="_blank" rel="noopener"><b>Fiverr</b><span>Offer design and digital services ↗</span></a>
+        <a class="job-card" href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener"><b>LinkedIn Jobs</b><span>Search remote and local opportunities ↗</span></a>
+      </div>
+      <div class="panel"><h2>Track a job application</h2><form id="jobForm" class="form-grid"><label>Job / project title<input required id="jobTitle" placeholder="e.g. Social media flyer designer"></label><label>Client / platform<input id="jobClient" placeholder="Client or platform"></label><label>Status<select id="jobStatus"><option>Interested</option><option>Applied</option><option>Interviewing</option><option>Working</option><option>Completed</option><option>Not selected</option></select></label><label>Expected payment (UGX)<input type="number" min="0" id="jobPay" placeholder="0"></label><button class="primary" type="submit">Save job</button></form></div>
+      <div class="panel"><h2>Applications you're tracking</h2><div id="jobList" class="empty">No jobs recorded yet.</div></div>
+    </section>
+
+    <section class="page" id="page-assistant">
+      <div class="page-heading"><p class="eyebrow">YOUR BUSINESS HELPER</p><h1>AI-style business assistant</h1><p class="muted">Ask for ideas, customer messages, pricing calculations or next steps.</p></div>
+      <div class="notice">This starter assistant uses built-in guidance and does not call a paid AI model. It will not browse the internet, submit applications, send messages or make purchases automatically.</div>
+      <div class="chat-panel"><div class="chat-messages" id="chatMessages"><div class="bubble bot">Hello! I'm Victor AI. I can help you plan a graphics offer, write a customer message, understand affiliate marketing or prepare for freelance work. What would you like help with?</div></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask Victor AI something..." autocomplete="off" required><button class="primary">Send</button></form></div>
+      <div class="suggestions"><button class="secondary prompt" data-prompt="Help me get my first graphics customer">Get my first customer</button><button class="secondary prompt" data-prompt="Write an advert for my flyer design service">Write an advert</button><button class="secondary prompt" data-prompt="How do I avoid affiliate scams?">Avoid scams</button><button class="secondary prompt" data-prompt="Help me write a freelance proposal">Write a job proposal</button></div>
+    </section>
+
+    <section class="page" id="page-finance">
+      <div class="page-heading"><p class="eyebrow">MONEY MANAGEMENT</p><h1>Income tracker</h1><p class="muted">Record actual money received and costs paid. All figures are stored on this device.</p></div>
+      <div class="stats"><article class="stat"><span>Income</span><strong id="finIncome">UGX 0</strong></article><article class="stat"><span>Expenses</span><strong id="finExpenses">UGX 0</strong></article><article class="stat"><span>Net</span><strong id="finNet">UGX 0</strong></article></div>
+      <div class="panel"><h2>Add a transaction</h2><form id="transactionForm" class="form-grid"><label>Type<select id="txType"><option value="income">Income received</option><option value="expense">Expense paid</option></select></label><label>Amount (UGX)<input required type="number" min="1" step="1" id="txAmount" placeholder="e.g. 25000"></label><label>Description<input required id="txDescription" placeholder="e.g. Poster design payment"></label><label>Date<input required type="date" id="txDate"></label><button class="primary" type="submit">Save transaction</button></form></div>
+      <div class="panel"><div class="section-heading"><h2>Transaction history</h2><button class="text-btn" id="exportCsv">Export CSV</button></div><div id="transactionList" class="empty">No transactions recorded yet.</div></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-heading"><p class="eyebrow">SET UP YOUR BUSINESS</p><h1>Settings</h1><p class="muted">Edit your public contact details and back up your records.</p></div>
+      <div class="panel"><h2>Business contact details</h2><form id="settingsForm"><label>Business name<input id="businessName" value="Vicar Graphics"></label><label>WhatsApp number (international format)<input id="businessPhone" value="+256746572301"></label><label>Business email<input type="email" id="businessEmail" value="victorkimbowa6@gmail.com"></label><button class="primary">Save settings</button></form></div>
+      <div class="panel"><h2>Your data</h2><p class="muted">Records are saved in this browser on this device. They are not automatically synced to another phone or backed up online.</p><button class="secondary" id="backupData">Download data backup</button> <button class="danger" id="clearData">Delete all local data</button></div>
+      <div class="panel"><h2>What is not connected yet?</h2><ul class="plain-list"><li>Cloud accounts and multi-user login</li><li>Live AI API integration</li><li>Automated WhatsApp Business messaging</li><li>Payment gateway and automatic payouts</li><li>Automatic job scraping or application submission</li></ul><p class="hint">These require secure server-side setup, account approvals and sometimes paid services. Never put secret API keys in this website's JavaScript.</p></div>
+    </section>
+
+    <footer>VICTOR AI MONEY BOT <span>•</span> Starter edition <span>•</span> Your records stay on this device</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
